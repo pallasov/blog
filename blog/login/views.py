@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .models import User
 from .forms import UserForm
 # Create your views here.
@@ -8,7 +8,7 @@ def add_user(request):
         user = UserForm(request.POST)
         if user.is_valid():
             user.save()
-        return redirect('/')
+        return redirect('/users/')
     else:
         form = UserForm()
         return render(request, "add_user.html", {'form': form})
