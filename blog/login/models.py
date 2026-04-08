@@ -8,3 +8,7 @@ class User(models.Model):
     last_name = models.CharField(max_length=200)
     age = models.PositiveIntegerField()
     balance = models.FloatField(default=0.0) 
+    role = models.ForeignKey(Role, on_delete=models.CASCADE, null = True)
+
+class Role(models.Model):
+    title = models.CharField(max_length=200, unique=True)

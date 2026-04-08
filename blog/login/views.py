@@ -12,3 +12,7 @@ def add_user(request):
     else:
         form = UserForm()
         return render(request, "add_user.html", {'form': form})
+
+def users(request):
+    users = User.objects.all()
+    return render(request, 'users.html', {'users': users})
